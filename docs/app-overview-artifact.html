@@ -1,41 +1,131 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SiteInspect — complete application guide</title>
-  <style>
-    :root { color-scheme: light; --ink: #182033; --muted: #667085; --blue: #2454d7; --line: #dfe3ea; --soft: #f7f8fa; }
-    * { box-sizing: border-box; }
-    body { background: var(--soft); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; margin: 0; }
-    main { margin: auto; max-width: 1080px; padding: 40px 24px 80px; }
-    h1, h2, h3 { line-height: 1.2; }
-    h1 { font-size: 38px; margin: 12px 0 8px; }
-    h2 { border-bottom: 1px solid var(--line); margin-top: 44px; padding-bottom: 8px; }
-    h3 { margin-bottom: 6px; }
-    code, pre, table { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
-    code { padding: 2px 5px; }
-    pre { overflow: auto; padding: 16px; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border-bottom: 1px solid var(--line); padding: 12px; text-align: left; vertical-align: top; }
-    th { background: #eef3ff; }
-    .lead { color: var(--muted); font-size: 19px; }
-    .tag { background: #e8efff; border-radius: 999px; color: var(--blue); display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-    .flow { background: #182033; border: 0; color: #f7f8fa; }
-  </style>
-</head>
-<body><main>
-  <span class="tag">SiteInspect — Day 1 to Day 3</span>
-  <h1>Complete app, code, and workflow guide</h1>
-  <p class="lead">This artifact describes the current SiteInspect architecture: React Navigation Native Stack and Bottom Tabs, DummyJSON login, CoffeeNotes-style Keychain/MMKV storage boundaries, the Home dashboard, Profile logout, and the code concepts behind each layer.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SiteInspect — complete application guide</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #182033;
+        --muted: #667085;
+        --blue: #2454d7;
+        --line: #dfe3ea;
+        --soft: #f7f8fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--soft);
+        color: var(--ink);
+        font: 16px/1.6 system-ui, sans-serif;
+        margin: 0;
+      }
+      main {
+        margin: auto;
+        max-width: 1080px;
+        padding: 40px 24px 80px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 38px;
+        margin: 12px 0 8px;
+      }
+      h2 {
+        border-bottom: 1px solid var(--line);
+        margin-top: 44px;
+        padding-bottom: 8px;
+      }
+      h3 {
+        margin-bottom: 6px;
+      }
+      code,
+      pre,
+      table {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      code {
+        padding: 2px 5px;
+      }
+      pre {
+        overflow: auto;
+        padding: 16px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef3ff;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 19px;
+      }
+      .tag {
+        background: #e8efff;
+        border-radius: 999px;
+        color: var(--blue);
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 2px 10px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .flow {
+        background: #182033;
+        border: 0;
+        color: #f7f8fa;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="tag">SiteInspect — Day 1 to Day 3</span>
+      <h1>Complete app, code, and workflow guide</h1>
+      <p class="lead">
+        This artifact describes the current SiteInspect architecture: React
+        Navigation Native Stack and Bottom Tabs, DummyJSON login,
+        CoffeeNotes-style Keychain/MMKV storage boundaries, the Home dashboard,
+        Profile logout, and the code concepts behind each layer.
+      </p>
 
-  <h2>1. What the app does</h2>
-  <p>SiteInspect is a React Native site-inspection app. The current first three days establish the app shell. A user logs in through DummyJSON, the session survives an app restart, and authenticated users can move between Home, Inspections, and Profile. The inspection data workflow is the next feature boundary.</p>
+      <h2>1. What the app does</h2>
+      <p>
+        SiteInspect is a React Native site-inspection app. The current first
+        three days establish the app shell. A user logs in through DummyJSON,
+        the session survives an app restart, and authenticated users can move
+        between Home, Inspections, and Profile. The inspection data workflow is
+        the next feature boundary.
+      </p>
 
-  <h2>2. Folder structure</h2>
-  <pre>SiteInspect/
+      <h2>2. Folder structure</h2>
+      <pre>
+SiteInspect/
 ├── App.tsx                         # Safe-area root and Navigation mount
 ├── src/
 │   ├── handler/
@@ -65,10 +155,12 @@
 │   │       └── style.ts            # Profile StyleSheet
 │   ├── theme/theme.ts              # Shared design tokens
 │   └── types/index.ts              # User and Inspection contracts
-└── docs/                           # Day-specific and complete guides</pre>
+└── docs/                           # Day-specific and complete guides</pre
+      >
 
-  <h2>3. App startup and navigation workflow</h2>
-  <pre class="flow">App
+      <h2>3. App startup and navigation workflow</h2>
+      <pre class="flow">
+App
 └── SafeAreaProvider
     └── Navigation
         ├── AuthProvider
@@ -80,31 +172,101 @@
                 └── token → MainTabs route
                     ├── Home
                     ├── Inspections
-                    └── Profile</pre>
-  <p>App does not manually choose between Login and Home. The Navigation component mounts the provider and the navigation container. RootStack uses the auth state to build the appropriate React Navigation route tree. Its changing <code>key</code> guarantees that sign-in and logout receive a fresh tree.</p>
+                    └── Profile</pre
+      >
+      <p>
+        App does not manually choose between Login and Home. The Navigation
+        component mounts the provider and the navigation container. RootStack
+        uses the auth state to build the appropriate React Navigation route
+        tree. Its changing <code>key</code> guarantees that sign-in and logout
+        receive a fresh tree.
+      </p>
 
-  <h2>4. Login workflow</h2>
-  <ol><li>RootStack registers the Login screen when there is no token.</li><li>Login owns controlled username and password inputs.</li><li>The user presses Log in; <code>loginUser</code> posts to <code>https://dummyjson.com/auth/login</code>.</li><li>On success, Login calls <code>saveToken</code>, stores the user object in the shared MMKV instance, and calls <code>signIn</code>.</li><li>AuthContext updates its token and user; RootStack changes to the authenticated route tree.</li><li>On failure, Login shows the inline error message and keeps the form available.</li></ol>
-  <pre class="flow">Login
+      <h2>4. Login workflow</h2>
+      <ol>
+        <li>RootStack registers the Login screen when there is no token.</li>
+        <li>Login owns controlled username and password inputs.</li>
+        <li>
+          The user presses Log in; <code>loginUser</code> posts to
+          <code>https://dummyjson.com/auth/login</code>.
+        </li>
+        <li>
+          On success, Login calls <code>saveToken</code>, stores the user object
+          in the shared MMKV instance, and calls <code>signIn</code>.
+        </li>
+        <li>
+          AuthContext updates its token and user; RootStack changes to the
+          authenticated route tree.
+        </li>
+        <li>
+          On failure, Login shows the inline error message and keeps the form
+          available.
+        </li>
+      </ol>
+      <pre class="flow">
+Login
   → loginUser()
   → DummyJSON /auth/login
   → saveToken(accessToken)
   → storage.set(KEY_USER, user JSON)
   → signIn(token, user)
   → RootStack authenticated tree
-  → MainTabs / Home</pre>
+  → MainTabs / Home</pre
+      >
 
-  <h2>5. CoffeeNotes-style storage architecture</h2>
-  <table><thead><tr><th>Layer</th><th>File</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td>MMKV boundary</td><td><code>handler/Storage/index.ts</code></td><td>Creates one <code>createMMKV()</code> instance and exports it. Feature code reuses this instance.</td></tr>
-    <tr><td>Keychain boundary</td><td><code>handler/Token/index.ts</code></td><td>Exposes <code>saveToken</code>, <code>getToken</code>, and <code>clearToken</code>. Screens do not call Keychain directly.</td></tr>
-    <tr><td>Constants</td><td><code>preference/StaticVariables.ts</code></td><td>Stores <code>KEYCHAIN_SERVICE</code>, <code>KEY_USER</code>, and all route names.</td></tr>
-    <tr><td>Session owner</td><td><code>services/Context/AuthContext.tsx</code></td><td>Bootstraps the token/user, exposes auth state, and coordinates sign-in/sign-out.</td></tr>
-  </tbody></table>
-  <p>The access token is kept in Keychain because it is a credential. The user profile is ordinary app data and is stored as JSON in MMKV. The token is not duplicated in MMKV.</p>
+      <h2>5. CoffeeNotes-style storage architecture</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>File</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MMKV boundary</td>
+            <td><code>handler/Storage/index.ts</code></td>
+            <td>
+              Creates one <code>createMMKV()</code> instance and exports it.
+              Feature code reuses this instance.
+            </td>
+          </tr>
+          <tr>
+            <td>Keychain boundary</td>
+            <td><code>handler/Token/index.ts</code></td>
+            <td>
+              Exposes <code>saveToken</code>, <code>getToken</code>, and
+              <code>clearToken</code>. Screens do not call Keychain directly.
+            </td>
+          </tr>
+          <tr>
+            <td>Constants</td>
+            <td><code>preference/StaticVariables.ts</code></td>
+            <td>
+              Stores <code>KEYCHAIN_SERVICE</code>, <code>KEY_USER</code>, and
+              all route names.
+            </td>
+          </tr>
+          <tr>
+            <td>Session owner</td>
+            <td><code>services/Context/AuthContext.tsx</code></td>
+            <td>
+              Bootstraps the token/user, exposes auth state, and coordinates
+              sign-in/sign-out.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The access token is kept in Keychain because it is a credential. The
+        user profile is ordinary app data and is stored as JSON in MMKV. The
+        token is not duplicated in MMKV.
+      </p>
 
-  <h2>6. AuthContext lifecycle</h2>
-  <pre class="flow">Mount AuthProvider
+      <h2>6. AuthContext lifecycle</h2>
+      <pre class="flow">
+Mount AuthProvider
   → isLoading = true
   → getToken()
   → storage.getString(KEY_USER)
@@ -120,39 +282,148 @@ signOut()
   → clearToken()
   → storage.remove(KEY_USER)
   → setToken(null), setUser(null)
-  → RootStack rebuilds Login route</pre>
+  → RootStack rebuilds Login route</pre
+      >
 
-  <h2>7. Stack and tab navigation</h2>
-  <p><code>RootStack</code> is the top-level native stack. It has two route trees: Login for unauthenticated users and MainTabs for authenticated users. <code>TabStack</code> is nested inside MainTabs and owns the three bottom tabs.</p>
-  <table><thead><tr><th>Navigator</th><th>Routes</th><th>Why it exists</th></tr></thead><tbody>
-    <tr><td>RootStack</td><td>Login, MainTabs</td><td>Separates unauthenticated and authenticated navigation.</td></tr>
-    <tr><td>TabStack</td><td>Home, Inspections, Profile</td><td>Provides persistent bottom navigation inside the authenticated app.</td></tr>
-  </tbody></table>
-  <p>All route names and param lists are defined in <code>services/Navigation/types.ts</code> and <code>StaticVariables.ts</code>, so screen names are not scattered string literals.</p>
+      <h2>7. Stack and tab navigation</h2>
+      <p>
+        <code>RootStack</code> is the top-level native stack. It has two route
+        trees: Login for unauthenticated users and MainTabs for authenticated
+        users. <code>TabStack</code> is nested inside MainTabs and owns the
+        three bottom tabs.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Navigator</th>
+            <th>Routes</th>
+            <th>Why it exists</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RootStack</td>
+            <td>Login, MainTabs</td>
+            <td>Separates unauthenticated and authenticated navigation.</td>
+          </tr>
+          <tr>
+            <td>TabStack</td>
+            <td>Home, Inspections, Profile</td>
+            <td>
+              Provides persistent bottom navigation inside the authenticated
+              app.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        All route names and param lists are defined in
+        <code>services/Navigation/types.ts</code> and
+        <code>StaticVariables.ts</code>, so screen names are not scattered
+        string literals.
+      </p>
 
-  <h2>8. Screen responsibilities</h2>
-  <table><thead><tr><th>Screen</th><th>Responsibility</th><th>Current state</th></tr></thead><tbody>
-    <tr><td>Login</td><td>Collect credentials and authenticate.</td><td>Complete with loading, error, password visibility, and persistence.</td></tr>
-    <tr><td>Home</td><td>Show the authenticated dashboard.</td><td>Complete visual shell with greeting, counters, recent rows, and start action placeholder.</td></tr>
-    <tr><td>Inspections</td><td>Own the inspection list.</td><td>Tab works; screen is an intentional placeholder.</td></tr>
-    <tr><td>Profile</td><td>Show user data and end the session.</td><td>Shows initials, name, username, email, and Log out.</td></tr>
-  </tbody></table>
+      <h2>8. Screen responsibilities</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Screen</th>
+            <th>Responsibility</th>
+            <th>Current state</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Login</td>
+            <td>Collect credentials and authenticate.</td>
+            <td>
+              Complete with loading, error, password visibility, and
+              persistence.
+            </td>
+          </tr>
+          <tr>
+            <td>Home</td>
+            <td>Show the authenticated dashboard.</td>
+            <td>
+              Complete visual shell with greeting, counters, recent rows, and
+              start action placeholder.
+            </td>
+          </tr>
+          <tr>
+            <td>Inspections</td>
+            <td>Own the inspection list.</td>
+            <td>Tab works; screen is an intentional placeholder.</td>
+          </tr>
+          <tr>
+            <td>Profile</td>
+            <td>Show user data and end the session.</td>
+            <td>Shows initials, name, username, email, and Log out.</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h2>9. Concepts used</h2>
-  <div class="grid">
-    <section class="card"><h3>React Navigation</h3><p>Stack and tab navigators own screen transitions and active-route state instead of App manually swapping screen components.</p></section>
-    <section class="card"><h3>React Context</h3><p>AuthContext shares token, user, loading, sign-in, and sign-out across the navigation tree.</p></section>
-    <section class="card"><h3>Controlled inputs</h3><p>Login text fields use React state as their source of truth.</p></section>
-    <section class="card"><h3>Async/await</h3><p>Network and native storage operations are asynchronous and expose loading/error states.</p></section>
-    <section class="card"><h3>Native secure storage</h3><p>Keychain protects the access token from ordinary MMKV app data.</p></section>
-    <section class="card"><h3>Fast local storage</h3><p>MMKV stores the serialized user for quick startup restoration.</p></section>
-    <section class="card"><h3>TypeScript contracts</h3><p><code>User</code>, <code>Inspection</code>, and typed navigator param lists keep data and route usage explicit.</p></section>
-    <section class="card"><h3>Design tokens</h3><p><code>theme.ts</code> centralizes colors, spacing, radii, and typography values.</p></section>
-    <section class="card"><h3>Module style separation</h3><p>Each screen keeps behavior in <code>index.tsx</code> and presentation styles in its neighboring <code>style.ts</code>, following the CoffeeNotes module convention.</p></section>
-  </div>
+      <h2>9. Concepts used</h2>
+      <div class="grid">
+        <section class="card">
+          <h3>React Navigation</h3>
+          <p>
+            Stack and tab navigators own screen transitions and active-route
+            state instead of App manually swapping screen components.
+          </p>
+        </section>
+        <section class="card">
+          <h3>React Context</h3>
+          <p>
+            AuthContext shares token, user, loading, sign-in, and sign-out
+            across the navigation tree.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Controlled inputs</h3>
+          <p>Login text fields use React state as their source of truth.</p>
+        </section>
+        <section class="card">
+          <h3>Async/await</h3>
+          <p>
+            Network and native storage operations are asynchronous and expose
+            loading/error states.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Native secure storage</h3>
+          <p>Keychain protects the access token from ordinary MMKV app data.</p>
+        </section>
+        <section class="card">
+          <h3>Fast local storage</h3>
+          <p>MMKV stores the serialized user for quick startup restoration.</p>
+        </section>
+        <section class="card">
+          <h3>TypeScript contracts</h3>
+          <p>
+            <code>User</code>, <code>Inspection</code>, and typed navigator
+            param lists keep data and route usage explicit.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Design tokens</h3>
+          <p>
+            <code>theme.ts</code> centralizes colors, spacing, radii, and
+            typography values.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Module style separation</h3>
+          <p>
+            Each screen keeps behavior in <code>index.tsx</code> and
+            presentation styles in its neighboring <code>style.ts</code>,
+            following the CoffeeNotes module convention.
+          </p>
+        </section>
+      </div>
 
-  <h2>10. Data contracts</h2>
-  <pre>type User = {
+      <h2>10. Data contracts</h2>
+      <pre>
+type User = {
   id: number;
   username: string;
   email: string;
@@ -172,12 +443,33 @@ type Inspection = {
   createdAt: string;
   updatedAt: string;
   submittedAt?: string;
-};</pre>
-  <p>The User contract powers the current auth/profile flow. Inspection is prepared for the next feature and is not connected to persistence yet.</p>
+};</pre
+      >
+      <p>
+        The User contract powers the current auth/profile flow. Inspection is
+        prepared for the next feature and is not connected to persistence yet.
+      </p>
 
-  <h2>11. End-to-end verification</h2>
-  <ol><li>Clear app data; Login is the initial stack route.</li><li>Enter <code>emilys</code> and <code>emilyspass</code>.</li><li>Confirm Home opens through MainTabs.</li><li>Close and reopen; AuthContext restores Keychain/MMKV and MainTabs opens directly.</li><li>Tap all three tabs.</li><li>Open Profile and press Log out.</li><li>Confirm Keychain/MMKV are cleared and Login returns.</li></ol>
+      <h2>11. End-to-end verification</h2>
+      <ol>
+        <li>Clear app data; Login is the initial stack route.</li>
+        <li>Enter <code>emilys</code> and <code>emilyspass</code>.</li>
+        <li>Confirm Home opens through MainTabs.</li>
+        <li>
+          Close and reopen; AuthContext restores Keychain/MMKV and MainTabs
+          opens directly.
+        </li>
+        <li>Tap all three tabs.</li>
+        <li>Open Profile and press Log out.</li>
+        <li>Confirm Keychain/MMKV are cleared and Login returns.</li>
+      </ol>
 
-  <h2>12. Next boundary</h2>
-  <p>The first three days now have the CoffeeNotes-style app shell. The next feature can add real inspection storage, typed inspection routes, and connect Start new inspection and See all to the navigation stack.</p>
-</main></body></html>
+      <h2>12. Next boundary</h2>
+      <p>
+        The first three days now have the CoffeeNotes-style app shell. The next
+        feature can add real inspection storage, typed inspection routes, and
+        connect Start new inspection and See all to the navigation stack.
+      </p>
+    </main>
+  </body>
+</html>

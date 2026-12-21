@@ -1,7 +1,13 @@
 /* global jest */
 jest.mock('react-native-mmkv', () => {
   const values = new Map();
-  return { createMMKV: () => ({ getString: key => values.get(key), remove: key => values.delete(key), set: (key, value) => values.set(key, value) }) };
+  return {
+    createMMKV: () => ({
+      getString: key => values.get(key),
+      remove: key => values.delete(key),
+      set: (key, value) => values.set(key, value),
+    }),
+  };
 });
 jest.mock('react-native-keychain', () => ({
   getGenericPassword: jest.fn().mockResolvedValue(false),

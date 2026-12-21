@@ -4,5 +4,11 @@ import { AuthProvider } from '../Context/AuthContext';
 import RootStack from './RootStack';
 
 export default function Navigation() {
-  return <AuthProvider><NavigationContainer><RootStack /></NavigationContainer></AuthProvider>;
+  return (
+    <AuthProvider>
+      <NavigationContainer>
+        <RootStack />
+      </NavigationContainer>
+    </AuthProvider>
+  );
 }

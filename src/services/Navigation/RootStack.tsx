@@ -14,13 +14,43 @@ export default function RootStack() {
   const { token, isLoading } = useAuth();
   const isAuthenticated = Boolean(token);
 
-  if (isLoading) return <View style={styles.loading}><ActivityIndicator color={theme.colors.primary} /></View>;
+  if (isLoading)
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator color={theme.colors.primary} />
+      </View>
+    );
 
-  return <Stack.Navigator key={isAuthenticated ? 'authenticated' : 'unauthenticated'} initialRouteName={isAuthenticated ? StaticVariables.PAGE_MAIN_TABS : StaticVariables.PAGE_LOGIN} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }}>
-    {isAuthenticated ? <Stack.Screen name={StaticVariables.PAGE_MAIN_TABS} component={TabStack} /> : <Stack.Screen name={StaticVariables.PAGE_LOGIN} component={Login} />}
-  </Stack.Navigator>;
+  return (
+    <Stack.Navigator
+      key={isAuthenticated ? 'authenticated' : 'unauthenticated'}
+      initialRouteName={
+        isAuthenticated
+          ? StaticVariables.PAGE_MAIN_TABS
+          : StaticVariables.PAGE_LOGIN
+      }
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: theme.colors.background },
+      }}
+    >
+      {isAuthenticated ? (
+        <Stack.Screen
+          name={StaticVariables.PAGE_MAIN_TABS}
+          component={TabStack}
+        />
+      ) : (
+        <Stack.Screen name={StaticVariables.PAGE_LOGIN} component={Login} />
+      )}
+    </Stack.Navigator>
+  );
 }
 
 const styles = StyleSheet.create({
-  loading: { alignItems: 'center', backgroundColor: theme.colors.background, flex: 1, justifyContent: 'center' },
+  loading: {
+    alignItems: 'center',
+    backgroundColor: theme.colors.background,
+    flex: 1,
+    justifyContent: 'center',
+  },
 });

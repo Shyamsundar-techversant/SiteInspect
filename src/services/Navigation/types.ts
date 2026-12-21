@@ -9,5 +9,7 @@ export type MainTabParamList = {
 
 export type RootStackParamList = {
   [StaticVariables.PAGE_LOGIN]: undefined;
-  [StaticVariables.PAGE_MAIN_TABS]: NavigatorScreenParams<MainTabParamList> | undefined;
+  [StaticVariables.PAGE_MAIN_TABS]:
+    | NavigatorScreenParams<MainTabParamList>
+    | undefined;
 };

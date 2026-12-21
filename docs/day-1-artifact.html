@@ -1,37 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SiteInspect — Day 1 artifact</title>
-  <style>
-    :root { color-scheme: light; --ink: #182033; --muted: #667085; --blue: #2454d7; --line: #dfe3ea; --soft: #f7f8fa; }
-    * { box-sizing: border-box; }
-    body { background: var(--soft); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; margin: 0; }
-    main { margin: auto; max-width: 980px; padding: 40px 24px 72px; }
-    h1, h2 { line-height: 1.2; }
-    h1 { font-size: 36px; margin-bottom: 8px; }
-    h2 { border-bottom: 1px solid var(--line); margin-top: 40px; padding-bottom: 8px; }
-    code, pre { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
-    code { padding: 2px 5px; }
-    pre { overflow: auto; padding: 16px; }
-    .lead { color: var(--muted); font-size: 18px; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-    .tag { background: #e8efff; border-radius: 999px; color: var(--blue); display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; }
-  </style>
-</head>
-<body>
-<main>
-  <span class="tag">Day 1 complete</span>
-  <h1>SiteInspect foundation and login</h1>
-  <p class="lead">A guide to the first vertical slice: project structure, design tokens, the Inspection domain type, and DummyJSON authentication.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SiteInspect — Day 1 artifact</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #182033;
+        --muted: #667085;
+        --blue: #2454d7;
+        --line: #dfe3ea;
+        --soft: #f7f8fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--soft);
+        color: var(--ink);
+        font: 16px/1.6 system-ui, sans-serif;
+        margin: 0;
+      }
+      main {
+        margin: auto;
+        max-width: 980px;
+        padding: 40px 24px 72px;
+      }
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 36px;
+        margin-bottom: 8px;
+      }
+      h2 {
+        border-bottom: 1px solid var(--line);
+        margin-top: 40px;
+        padding-bottom: 8px;
+      }
+      code,
+      pre {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      code {
+        padding: 2px 5px;
+      }
+      pre {
+        overflow: auto;
+        padding: 16px;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .tag {
+        background: #e8efff;
+        border-radius: 999px;
+        color: var(--blue);
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 2px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="tag">Day 1 complete</span>
+      <h1>SiteInspect foundation and login</h1>
+      <p class="lead">
+        A guide to the first vertical slice: project structure, design tokens,
+        the Inspection domain type, and DummyJSON authentication.
+      </p>
 
-  <h2>Scope</h2>
-  <p>Day 1 exposes only the login screen from <code>App.tsx</code>. Navigation, persistence, and authenticated screens are introduced in later milestones.</p>
+      <h2>Scope</h2>
+      <p>
+        Day 1 exposes only the login screen from <code>App.tsx</code>.
+        Navigation, persistence, and authenticated screens are introduced in
+        later milestones.
+      </p>
 
-  <h2>Folder structure</h2>
-  <pre>SiteInspect/
+      <h2>Folder structure</h2>
+      <pre>
+SiteInspect/
 ├── App.tsx                     # Day 1 application entry point
 ├── src/
 │   ├── modules/
@@ -39,43 +105,139 @@
 │   ├── services/Api/index.ts   # DummyJSON HTTP client
 │   ├── theme/theme.ts           # Day 1 design tokens
 │   └── types/index.ts          # Domain types, including Inspection
-└── docs/day-1-artifact.html    # This explainer artifact</pre>
+└── docs/day-1-artifact.html    # This explainer artifact</pre
+      >
 
-  <h2>Files changed for Day 1</h2>
-  <div class="grid">
-    <section class="card"><h3><code>App.tsx</code></h3><p>Renders the Day 1 login module directly inside the safe-area provider. Navigation is not entered until the later workflow is introduced.</p></section>
-    <section class="card"><h3><code>src/theme/theme.ts</code></h3><p>Centralizes the screenshot palette, spacing, radius, and type sizes. Login styles read from these tokens instead of repeating design values.</p></section>
-    <section class="card"><h3><code>src/modules/Login/index.tsx</code></h3><p>Owns username/password state, password visibility, loading, error, success, and the DummyJSON submit action.</p></section>
-    <section class="card"><h3><code>src/services/Api/index.ts</code></h3><p>Creates the Axios client with <code>https://dummyjson.com</code> as its base URL and posts to <code>/auth/login</code>.</p></section>
-    <section class="card"><h3><code>src/types/index.ts</code></h3><p>Defines the <code>Inspection</code> shape that later days will store and edit. It is kept separate from screen components so the domain contract can be reused.</p></section>
-  </div>
+      <h2>Files changed for Day 1</h2>
+      <div class="grid">
+        <section class="card">
+          <h3><code>App.tsx</code></h3>
+          <p>
+            Renders the Day 1 login module directly inside the safe-area
+            provider. Navigation is not entered until the later workflow is
+            introduced.
+          </p>
+        </section>
+        <section class="card">
+          <h3><code>src/theme/theme.ts</code></h3>
+          <p>
+            Centralizes the screenshot palette, spacing, radius, and type sizes.
+            Login styles read from these tokens instead of repeating design
+            values.
+          </p>
+        </section>
+        <section class="card">
+          <h3><code>src/modules/Login/index.tsx</code></h3>
+          <p>
+            Owns username/password state, password visibility, loading, error,
+            success, and the DummyJSON submit action.
+          </p>
+        </section>
+        <section class="card">
+          <h3><code>src/services/Api/index.ts</code></h3>
+          <p>
+            Creates the Axios client with <code>https://dummyjson.com</code> as
+            its base URL and posts to <code>/auth/login</code>.
+          </p>
+        </section>
+        <section class="card">
+          <h3><code>src/types/index.ts</code></h3>
+          <p>
+            Defines the <code>Inspection</code> shape that later days will store
+            and edit. It is kept separate from screen components so the domain
+            contract can be reused.
+          </p>
+        </section>
+      </div>
 
-  <h2>Login workflow</h2>
-  <ol>
-    <li>The screen starts with <code>emilys</code> in the username field and an empty password field.</li>
-    <li>The user taps <strong>Log in</strong>; the button is replaced by a spinner while the request is pending.</li>
-    <li><code>loginUser()</code> sends the credentials to DummyJSON through the shared Axios instance.</li>
-    <li>A successful response shows the Day 1 success panel. A rejected request shows the inline error panel and keeps the entered values available for another attempt.</li>
-    <li>The eye control toggles <code>secureTextEntry</code> without changing the password value.</li>
-  </ol>
+      <h2>Login workflow</h2>
+      <ol>
+        <li>
+          The screen starts with <code>emilys</code> in the username field and
+          an empty password field.
+        </li>
+        <li>
+          The user taps <strong>Log in</strong>; the button is replaced by a
+          spinner while the request is pending.
+        </li>
+        <li>
+          <code>loginUser()</code> sends the credentials to DummyJSON through
+          the shared Axios instance.
+        </li>
+        <li>
+          A successful response shows the Day 1 success panel. A rejected
+          request shows the inline error panel and keeps the entered values
+          available for another attempt.
+        </li>
+        <li>
+          The eye control toggles <code>secureTextEntry</code> without changing
+          the password value.
+        </li>
+      </ol>
 
-  <h2>Concepts used</h2>
-  <div class="grid">
-    <section class="card"><h3>Design tokens</h3><p>Colors, spacing, radii, and font sizes are named once in <code>theme.ts</code>. This makes the visual system easy to update when the next design reference arrives.</p></section>
-    <section class="card"><h3>Controlled inputs</h3><p>React state owns each text field, so the visible value and the submitted value stay synchronized.</p></section>
-    <section class="card"><h3>Async state</h3><p><code>loading</code>, <code>error</code>, and <code>loggedIn</code> model the request lifecycle and prevent the user from guessing what is happening.</p></section>
-    <section class="card"><h3>API boundary</h3><p>The screen calls <code>loginUser()</code> instead of knowing the URL details. The service is the single place to change the backend contract.</p></section>
-    <section class="card"><h3>Domain type</h3><p><code>Inspection</code> describes future business data independently from the login screen. Later features can import the type without coupling to UI code.</p></section>
-  </div>
+      <h2>Concepts used</h2>
+      <div class="grid">
+        <section class="card">
+          <h3>Design tokens</h3>
+          <p>
+            Colors, spacing, radii, and font sizes are named once in
+            <code>theme.ts</code>. This makes the visual system easy to update
+            when the next design reference arrives.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Controlled inputs</h3>
+          <p>
+            React state owns each text field, so the visible value and the
+            submitted value stay synchronized.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Async state</h3>
+          <p>
+            <code>loading</code>, <code>error</code>, and
+            <code>loggedIn</code> model the request lifecycle and prevent the
+            user from guessing what is happening.
+          </p>
+        </section>
+        <section class="card">
+          <h3>API boundary</h3>
+          <p>
+            The screen calls <code>loginUser()</code> instead of knowing the URL
+            details. The service is the single place to change the backend
+            contract.
+          </p>
+        </section>
+        <section class="card">
+          <h3>Domain type</h3>
+          <p>
+            <code>Inspection</code> describes future business data independently
+            from the login screen. Later features can import the type without
+            coupling to UI code.
+          </p>
+        </section>
+      </div>
 
-  <h2>Practice credentials</h2>
-  <p>Use DummyJSON's practice user <code>emilys</code> with password <code>emilyspass</code>. An incorrect password should reproduce the red inline error state from the design.</p>
+      <h2>Practice credentials</h2>
+      <p>
+        Use DummyJSON's practice user <code>emilys</code> with password
+        <code>emilyspass</code>. An incorrect password should reproduce the red
+        inline error state from the design.
+      </p>
 
-  <h2>Verification</h2>
-  <p>Run <code>npm test</code> for the React Native smoke test and <code>npm run lint</code> for static checks. Run the app on the emulator and verify the initial, error, password-visibility, loading, and successful-login states.</p>
+      <h2>Verification</h2>
+      <p>
+        Run <code>npm test</code> for the React Native smoke test and
+        <code>npm run lint</code> for static checks. Run the app on the emulator
+        and verify the initial, error, password-visibility, loading, and
+        successful-login states.
+      </p>
 
-  <h2>Next boundary</h2>
-  <p>Day 2 can introduce the navigation stack, persistent authentication, and the Home screen.</p>
-</main>
-</body>
+      <h2>Next boundary</h2>
+      <p>
+        Day 2 can introduce the navigation stack, persistent authentication, and
+        the Home screen.
+      </p>
+    </main>
+  </body>
 </html>

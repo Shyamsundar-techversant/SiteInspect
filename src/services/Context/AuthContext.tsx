@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import storage from '../../handler/Storage';
 import { clearToken, getToken } from '../../handler/Token';
 import StaticVariables from '../../preference/StaticVariables';
@@ -22,7 +28,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let isMounted = true;
 
-    Promise.all([getToken(), Promise.resolve(storage.getString(StaticVariables.KEY_USER))])
+    Promise.all([
+      getToken(),
+      Promise.resolve(storage.getString(StaticVariables.KEY_USER)),
+    ])
       .then(([savedToken, savedUser]) => {
         if (!isMounted) return;
         if (savedToken) setToken(savedToken);
@@ -36,24 +45,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (isMounted) setIsLoading(false);
       });
 
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  const value = useMemo(() => ({
-    token,
-    user,
-    isLoading,
-    signIn: (nextToken: string, nextUser: User) => {
-      setToken(nextToken);
-      setUser(nextUser);
-    },
-    signOut: async () => {
-      await clearToken();
-      storage.remove(StaticVariables.KEY_USER);
-      setToken(null);
-      setUser(null);
-    },
-  }), [isLoading, token, user]);
+  const value = useMemo(
+    () => ({
+      token,
+      user,
+      isLoading,
+      signIn: (nextToken: string, nextUser: User) => {
+        setToken(nextToken);
+        setUser(nextUser);
+      },
+      signOut: async () => {
+        await clearToken();
+        storage.remove(StaticVariables.KEY_USER);
+        setToken(null);
+        setUser(null);
+      },
+    }),
+    [isLoading, token, user],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

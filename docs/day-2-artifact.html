@@ -1,10 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SiteInspect — Day 2 artifact</title><style>body{background:#f7f8fa;color:#182033;font:16px/1.6 system-ui,sans-serif;margin:0}main{margin:auto;max-width:960px;padding:40px 24px 72px}h1,h2{line-height:1.2}h2{border-bottom:1px solid #dfe3ea;margin-top:40px;padding-bottom:8px}code,pre{background:#fff;border:1px solid #dfe3ea;border-radius:8px}code{padding:2px 5px}pre{overflow:auto;padding:16px}.tag{background:#e8efff;border-radius:999px;color:#2454d7;display:inline-block;font-size:13px;font-weight:700;padding:2px 10px}.lead{color:#667085;font-size:18px}</style></head>
-<body><main>
-<span class="tag">Day 2 complete</span><h1>Stack navigation and persistent login</h1>
-<p class="lead">Day 2 introduces the CoffeeNotes-style navigation root, Keychain/MMKV session persistence, and the authenticated Home screen.</p>
-<h2>Structure</h2><pre>App.tsx
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SiteInspect — Day 2 artifact</title>
+    <style>
+      body {
+        background: #f7f8fa;
+        color: #182033;
+        font: 16px/1.6 system-ui, sans-serif;
+        margin: 0;
+      }
+      main {
+        margin: auto;
+        max-width: 960px;
+        padding: 40px 24px 72px;
+      }
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+      h2 {
+        border-bottom: 1px solid #dfe3ea;
+        margin-top: 40px;
+        padding-bottom: 8px;
+      }
+      code,
+      pre {
+        background: #fff;
+        border: 1px solid #dfe3ea;
+        border-radius: 8px;
+      }
+      code {
+        padding: 2px 5px;
+      }
+      pre {
+        overflow: auto;
+        padding: 16px;
+      }
+      .tag {
+        background: #e8efff;
+        border-radius: 999px;
+        color: #2454d7;
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 2px 10px;
+      }
+      .lead {
+        color: #667085;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="tag">Day 2 complete</span>
+      <h1>Stack navigation and persistent login</h1>
+      <p class="lead">
+        Day 2 introduces the CoffeeNotes-style navigation root, Keychain/MMKV
+        session persistence, and the authenticated Home screen.
+      </p>
+      <h2>Structure</h2>
+      <pre>
+App.tsx
 └── services/Navigation
     ├── index.tsx       # NavigationContainer + AuthProvider
     ├── RootStack.tsx   # Login/Home route gate
@@ -14,9 +73,68 @@ handler/Storage/index.ts       # One MMKV instance
 handler/Token/index.ts         # saveToken/getToken/clearToken
 preference/StaticVariables.ts  # Storage and route constants
 services/Context/AuthContext.tsx # Startup restore and auth state
-modules/Home/index.tsx         # Authenticated dashboard</pre>
-<h2>Workflow</h2><ol><li><code>Navigation</code> wraps <code>NavigationContainer</code> with <code>AuthProvider</code>.</li><li><code>AuthContext</code> reads the Keychain token and MMKV user at startup.</li><li><code>RootStack</code> shows a loading spinner while bootstrap is running.</li><li>The authenticated stack starts at Home; the unauthenticated stack starts at Login.</li><li>Login calls DummyJSON, saves the token through <code>handler/Token</code>, saves the user through the shared MMKV instance, and updates context.</li><li>After the context token changes, the stack navigator key changes and React Navigation starts the authenticated tree at Home.</li></ol>
-<h2>Concepts</h2><ul><li><strong>NavigationContainer:</strong> owns the navigation state.</li><li><strong>Native Stack:</strong> defines the Login/Home route boundary.</li><li><strong>Storage boundaries:</strong> screens use wrapper modules instead of calling native storage APIs directly.</li><li><strong>React Context:</strong> shares token, user, loading, and auth actions.</li><li><strong>Route-tree replacement:</strong> auth changes replace the navigator tree instead of manually rendering Home from App.</li></ul>
-<h2>Verification</h2><p>Clear app data and confirm Login appears. Log in with <code>emilys / emilyspass</code>, confirm Home appears, close/reopen the app, and confirm it opens Home directly.</p>
-<h2>Day 3 boundary</h2><p>Day 3 will replace the single authenticated Home route with a typed bottom-tab navigator and add Profile logout.</p>
-</main></body></html>
+modules/Home/index.tsx         # Authenticated dashboard</pre
+      >
+      <h2>Workflow</h2>
+      <ol>
+        <li>
+          <code>Navigation</code> wraps <code>NavigationContainer</code> with
+          <code>AuthProvider</code>.
+        </li>
+        <li>
+          <code>AuthContext</code> reads the Keychain token and MMKV user at
+          startup.
+        </li>
+        <li>
+          <code>RootStack</code> shows a loading spinner while bootstrap is
+          running.
+        </li>
+        <li>
+          The authenticated stack starts at Home; the unauthenticated stack
+          starts at Login.
+        </li>
+        <li>
+          Login calls DummyJSON, saves the token through
+          <code>handler/Token</code>, saves the user through the shared MMKV
+          instance, and updates context.
+        </li>
+        <li>
+          After the context token changes, the stack navigator key changes and
+          React Navigation starts the authenticated tree at Home.
+        </li>
+      </ol>
+      <h2>Concepts</h2>
+      <ul>
+        <li>
+          <strong>NavigationContainer:</strong> owns the navigation state.
+        </li>
+        <li>
+          <strong>Native Stack:</strong> defines the Login/Home route boundary.
+        </li>
+        <li>
+          <strong>Storage boundaries:</strong> screens use wrapper modules
+          instead of calling native storage APIs directly.
+        </li>
+        <li>
+          <strong>React Context:</strong> shares token, user, loading, and auth
+          actions.
+        </li>
+        <li>
+          <strong>Route-tree replacement:</strong> auth changes replace the
+          navigator tree instead of manually rendering Home from App.
+        </li>
+      </ul>
+      <h2>Verification</h2>
+      <p>
+        Clear app data and confirm Login appears. Log in with
+        <code>emilys / emilyspass</code>, confirm Home appears, close/reopen the
+        app, and confirm it opens Home directly.
+      </p>
+      <h2>Day 3 boundary</h2>
+      <p>
+        Day 3 will replace the single authenticated Home route with a typed
+        bottom-tab navigator and add Profile logout.
+      </p>
+    </main>
+  </body>
+</html>
