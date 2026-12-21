@@ -25,7 +25,7 @@
 <main>
   <span class="tag">Day 1 complete</span>
   <h1>SiteInspect foundation and login</h1>
-  <p class="lead">A guide to the first vertical slice: project structure, design tokens, the Inspection domain type, sketches, and DummyJSON authentication.</p>
+  <p class="lead">A guide to the first vertical slice: project structure, design tokens, the Inspection domain type, and DummyJSON authentication.</p>
 
   <h2>Scope</h2>
   <p>Day 1 exposes only the login screen from <code>App.tsx</code>. Navigation, persistence, and authenticated screens are introduced in later milestones.</p>
@@ -37,7 +37,6 @@
 │   ├── modules/
 │   │   └── Login/index.tsx     # Login UI and form state
 │   ├── services/Api/index.ts   # DummyJSON HTTP client
-│   ├── sketches/day-1.md       # Low-fidelity screen sketch
 │   ├── theme/theme.ts           # Day 1 design tokens
 │   └── types/index.ts          # Domain types, including Inspection
 └── docs/day-1-artifact.html    # This explainer artifact</pre>
@@ -49,7 +48,6 @@
     <section class="card"><h3><code>src/modules/Login/index.tsx</code></h3><p>Owns username/password state, password visibility, loading, error, success, and the DummyJSON submit action.</p></section>
     <section class="card"><h3><code>src/services/Api/index.ts</code></h3><p>Creates the Axios client with <code>https://dummyjson.com</code> as its base URL and posts to <code>/auth/login</code>.</p></section>
     <section class="card"><h3><code>src/types/index.ts</code></h3><p>Defines the <code>Inspection</code> shape that later days will store and edit. It is kept separate from screen components so the domain contract can be reused.</p></section>
-    <section class="card"><h3><code>src/sketches/day-1.md</code></h3><p>Records the low-fidelity layout before the UI is expanded in later days.</p></section>
   </div>
 
   <h2>Login workflow</h2>
