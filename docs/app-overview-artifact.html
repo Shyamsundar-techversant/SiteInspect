@@ -51,10 +51,18 @@
 │   │       ├── TabStack.tsx        # Home/Inspections/Profile tabs
 │   │       └── types.ts            # Typed stack and tab params
 │   ├── modules/
-│   │   ├── Login/index.tsx         # Login form
-│   │   ├── Home/index.tsx          # Dashboard
-│   │   ├── Inspections/index.tsx   # Current placeholder
-│   │   └── Profile/index.tsx       # User details and logout
+│   │   ├── Login/
+│   │   │   ├── index.tsx           # Login logic and JSX
+│   │   │   └── style.ts            # Login StyleSheet
+│   │   ├── Home/
+│   │   │   ├── index.tsx           # Dashboard logic and JSX
+│   │   │   └── style.ts            # Home StyleSheet
+│   │   ├── Inspections/
+│   │   │   ├── index.tsx           # Current placeholder
+│   │   │   └── style.ts            # Inspections StyleSheet
+│   │   └── Profile/
+│   │       ├── index.tsx           # User details and logout
+│   │       └── style.ts            # Profile StyleSheet
 │   ├── sketches/day-1.md           # Login sketch
 │   ├── theme/theme.ts              # Shared design tokens
 │   └── types/index.ts              # User and Inspection contracts
@@ -141,6 +149,7 @@ signOut()
     <section class="card"><h3>Fast local storage</h3><p>MMKV stores the serialized user for quick startup restoration.</p></section>
     <section class="card"><h3>TypeScript contracts</h3><p><code>User</code>, <code>Inspection</code>, and typed navigator param lists keep data and route usage explicit.</p></section>
     <section class="card"><h3>Design tokens</h3><p><code>theme.ts</code> centralizes colors, spacing, radii, and typography values.</p></section>
+    <section class="card"><h3>Module style separation</h3><p>Each screen keeps behavior in <code>index.tsx</code> and presentation styles in its neighboring <code>style.ts</code>, following the CoffeeNotes module convention.</p></section>
   </div>
 
   <h2>10. Data contracts</h2>

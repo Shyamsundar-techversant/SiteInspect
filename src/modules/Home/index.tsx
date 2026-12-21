@@ -1,9 +1,10 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons/static';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../services/Context/AuthContext';
 import { theme } from '../../theme/theme';
+import styles from './style';
 
 const recentInspections = [
   { site: 'Block B', status: 'Not safe', time: 'Today 10:30', tone: 'warning' },
@@ -25,31 +26,3 @@ export default function Home() {
     {recentInspections.map(item => <View key={item.site} style={styles.recentRow}><View style={styles.imagePlaceholder}><Ionicons color="#52647B" name="image-outline" size={18} /></View><View style={styles.recentDetails}><Text style={styles.site}>{item.site}</Text><Text style={[styles.status, item.tone === 'warning' ? styles.warningText : styles.successText]}>{item.status}<Text style={styles.time}> • {item.time}</Text></Text></View></View>)}
   </ScrollView></SafeAreaView>;
 }
-
-const styles = StyleSheet.create({
-  container: { backgroundColor: theme.colors.background, flex: 1 },
-  content: { padding: theme.spacing.md },
-  header: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  greeting: { color: theme.colors.textMuted, fontSize: 11 },
-  name: { color: theme.colors.text, fontSize: 18, fontWeight: '800', marginTop: 2 },
-  avatar: { alignItems: 'center', backgroundColor: theme.colors.avatarBackground, borderRadius: 20, height: 40, justifyContent: 'center', width: 40 },
-  avatarText: { color: theme.colors.primary, fontSize: 11, fontWeight: '800' },
-  stats: { flexDirection: 'row', gap: theme.spacing.sm, marginTop: 20 },
-  stat: { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius.sm, borderWidth: 1, flex: 1, padding: 10 },
-  inProgress: { color: theme.colors.warning, fontSize: 18, fontWeight: '800' },
-  submitted: { color: theme.colors.success, fontSize: 18, fontWeight: '800' },
-  statLabel: { color: theme.colors.textMuted, fontSize: 10, marginTop: 2 },
-  startButton: { alignItems: 'center', backgroundColor: theme.colors.primary, borderRadius: theme.radius.sm, flexDirection: 'row', height: 46, justifyContent: 'center', marginTop: 14 },
-  startText: { color: theme.colors.surface, fontSize: 12, fontWeight: '800', marginLeft: 4 },
-  sectionHeader: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
-  sectionTitle: { color: theme.colors.text, fontSize: 14, fontWeight: '800' },
-  seeAll: { color: theme.colors.primary, fontSize: 10, fontWeight: '700' },
-  recentRow: { alignItems: 'center', backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius.sm, borderWidth: 1, flexDirection: 'row', marginTop: 9, minHeight: 50, padding: 8 },
-  imagePlaceholder: { alignItems: 'center', backgroundColor: '#CAD5E4', borderRadius: 7, height: 34, justifyContent: 'center', width: 34 },
-  recentDetails: { marginLeft: 9 },
-  site: { color: theme.colors.text, fontSize: 12, fontWeight: '700' },
-  status: { fontSize: 9, marginTop: 3 },
-  warningText: { color: theme.colors.warning },
-  successText: { color: theme.colors.success },
-  time: { color: theme.colors.textMuted },
-});
