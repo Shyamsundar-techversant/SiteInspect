@@ -10,7 +10,7 @@ import { Ionicons } from '@react-native-vector-icons/ionicons/static';
 import storage from '../../handler/Storage';
 import { saveToken } from '../../handler/Token';
 import StaticVariables from '../../preference/StaticVariables';
-import { loginUser } from '../../services/Api';
+import { isNetworkError, loginUser } from '../../services/Api';
 import { useAuth } from '../../services/Context/AuthContext';
 import { theme } from '../../theme/theme';
 import styles from './style';
@@ -21,11 +21,13 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [errorHelp, setErrorHelp] = useState('');
   const [loading, setLoading] = useState(false);
 
   const submit = async () => {
     setLoading(true);
     setError('');
+    setErrorHelp('');
     try {
       const response = await loginUser(username.trim(), password);
       await saveToken(response.accessToken);
@@ -34,8 +36,14 @@ export default function Login() {
         JSON.stringify({ ...response, accessToken: undefined }),
       );
       signIn(response.accessToken, response);
-    } catch {
-      setError('Username or password is wrong');
+    } catch (requestError) {
+      if (isNetworkError(requestError)) {
+        setError('No internet connection');
+        setErrorHelp('Check your connection and try again.');
+      } else {
+        setError('Username or password is wrong');
+        setErrorHelp('Check them and try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -58,7 +66,7 @@ export default function Login() {
             />
             <View>
               <Text style={styles.errorTitle}>{error}</Text>
-              <Text style={styles.errorText}>Check them and try again.</Text>
+              <Text style={styles.errorText}>{errorHelp}</Text>
             </View>
           </View>
         )}

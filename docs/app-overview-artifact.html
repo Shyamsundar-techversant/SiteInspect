@@ -199,8 +199,9 @@ App
           authenticated route tree.
         </li>
         <li>
-          On failure, Login shows the inline error message and keeps the form
-          available.
+          An HTTP authentication failure shows “Username or password is wrong”.
+          A no-response Axios failure, such as airplane mode or a timeout, shows
+          “No internet connection”.
         </li>
       </ol>
       <pre class="flow">
