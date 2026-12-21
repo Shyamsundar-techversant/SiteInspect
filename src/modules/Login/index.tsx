@@ -1,22 +1,28 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons/static';
+import storage from '../../handler/Storage';
+import { saveToken } from '../../handler/Token';
+import StaticVariables from '../../preference/StaticVariables';
 import { loginUser } from '../../services/Api';
+import { useAuth } from '../../services/Context/AuthContext';
 import { theme } from '../../theme/theme';
 
 export default function Login() {
+  const { signIn } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
 
   const submit = async () => {
     setLoading(true); setError('');
     try {
-      await loginUser(username.trim(), password);
-      setLoggedIn(true);
+      const response = await loginUser(username.trim(), password);
+      await saveToken(response.accessToken);
+      storage.set(StaticVariables.KEY_USER, JSON.stringify({ ...response, accessToken: undefined }));
+      signIn(response.accessToken, response);
     } catch {
       setError('Username or password is wrong');
     } finally {
@@ -28,7 +34,6 @@ export default function Login() {
     <View style={styles.logo}><Ionicons name="checkmark" color={theme.colors.surface} size={25} /></View>
     <Text style={styles.title}>SiteCheck</Text>
     <Text style={styles.subtitle}>Log in to start your inspections</Text>
-    {loggedIn && <View style={styles.success}><Text style={styles.successTitle}>You are logged in</Text><Text style={styles.successText}>Ready to start your inspections.</Text></View>}
     {!!error && <View style={styles.error}><Ionicons color={theme.colors.error} name="alert-circle-outline" size={16} /><View><Text style={styles.errorTitle}>{error}</Text><Text style={styles.errorText}>Check them and try again.</Text></View></View>}
     <Text style={styles.label}>Username</Text>
     <TextInput autoCapitalize="none" autoCorrect={false} placeholder="Enter username" placeholderTextColor={theme.colors.textMuted} value={username} onChangeText={setUsername} style={styles.input} />
@@ -53,8 +58,5 @@ const styles = StyleSheet.create({
   error: { alignItems: 'flex-start', backgroundColor: theme.colors.errorBackground, borderColor: theme.colors.errorBorder, borderRadius: theme.radius.sm, borderWidth: 1, flexDirection: 'row', gap: 10, marginTop: 20, padding: 10 },
   errorTitle: { color: theme.colors.error, fontSize: theme.fontSize.xs, fontWeight: '700' },
   errorText: { color: theme.colors.error, fontSize: theme.fontSize.xs, marginTop: 6 },
-  success: { backgroundColor: '#ECFDF3', borderRadius: theme.radius.sm, marginTop: 20, padding: 10 },
-  successTitle: { color: '#067647', fontSize: theme.fontSize.xs, fontWeight: '700' },
-  successText: { color: '#067647', fontSize: theme.fontSize.xs, marginTop: 6 },
   loader: { height: 48, marginTop: 20 },
 });
