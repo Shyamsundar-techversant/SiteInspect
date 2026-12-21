@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SiteInspect — Day 3 artifact</title><style>body{background:#f7f8fa;color:#182033;font:16px/1.6 system-ui,sans-serif;margin:0}main{margin:auto;max-width:960px;padding:40px 24px 72px}h1,h2{line-height:1.2}h2{border-bottom:1px solid #dfe3ea;margin-top:40px;padding-bottom:8px}code,pre{background:#fff;border:1px solid #dfe3ea;border-radius:8px}code{padding:2px 5px}pre{overflow:auto;padding:16px}.tag{background:#e8efff;border-radius:999px;color:#2454d7;display:inline-block;font-size:13px;font-weight:700;padding:2px 10px}.lead{color:#667085;font-size:18px}</style></head>
+<body><main>
+<span class="tag">Day 3 complete</span><h1>Bottom tabs, Profile, and logout</h1>
+<p class="lead">Day 3 replaces the single authenticated Home stack screen with a typed React Navigation bottom-tab navigator.</p>
+<h2>Navigation tree</h2><pre>App
+└── Navigation
+    ├── AuthProvider
+    └── NavigationContainer
+        └── RootStack
+            ├── Login                  # unauthenticated route tree
+            └── MainTabs               # authenticated route tree
+                ├── Home
+                ├── Inspections
+                └── Profile</pre>
+<h2>Workflow</h2><ol><li><code>RootStack</code> reads the token from <code>useAuth()</code>.</li><li>When loading finishes, it builds either the Login stack or the authenticated MainTabs stack.</li><li>The navigator <code>key</code> changes between authenticated and unauthenticated states, so React Navigation receives a fresh route tree after sign-in or logout.</li><li><code>TabStack</code> owns Home, Inspections, and Profile routes and uses Ionicons for focused/unfocused tab icons.</li><li>Profile calls <code>signOut</code>; the Token handler clears Keychain, MMKV removes the saved user, and RootStack returns to Login.</li></ol>
+<h2>Concepts</h2><ul><li><strong>Native Stack:</strong> handles the login/authenticated route boundary.</li><li><strong>Bottom Tabs:</strong> manages the three authenticated sections and active-tab state.</li><li><strong>Typed route params:</strong> <code>RootStackParamList</code> and <code>MainTabParamList</code> make route names compile-time checked.</li><li><strong>Navigation-driven UI:</strong> screens are registered as navigator routes instead of being manually switched by App state.</li><li><strong>Auth tree replacement:</strong> changing the navigator key removes the old authenticated tree after logout.</li></ul>
+<h2>Verification</h2><ol><li>Log in with <code>emilys / emilyspass</code>.</li><li>Tap Home, Inspections, and Profile.</li><li>Confirm the active Ionicon changes with the selected tab.</li><li>Open Profile and tap Log out.</li><li>Confirm Login appears and reopening the app does not restore the cleared session.</li></ol>
+<h2>Boundary</h2><p>Inspections is still a placeholder. The next task can add real inspection records and connect the Home actions to the typed navigation routes.</p>
+</main></body></html>
